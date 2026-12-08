@@ -1,0 +1,169 @@
+# ============================================================
+# ROMAN NUMERAL CONVERTER - COMPLETE TEST CASES
+# ============================================================
+
+# TEST CASE 1: "III" → Expected: 3
+# ============================================================
+# number = "III", len = 3, decimalnum = 0, i = 0
+# ITERATION 1: i = 0
+# Check: i + 1 < len(number) → 1 < 3 → TRUE
+# Check: roman[number[0]] < roman[number[1]] → roman['I'] < roman['I'] → 1 < 1 → FALSE
+# Action: ELSE (ADDITION) → decimalnum += roman['I'] → 0 + 1 = 1, i += 1 → i = 1
+# ITERATION 2: i = 1
+# Check: i + 1 < len(number) → 2 < 3 → TRUE
+# Check: roman[number[1]] < roman[number[2]] → roman['I'] < roman['I'] → 1 < 1 → FALSE
+# Action: ELSE (ADDITION) → decimalnum += roman['I'] → 1 + 1 = 2, i += 1 → i = 2
+# ITERATION 3: i = 2
+# Check: i + 1 < len(number) → 3 < 3 → FALSE
+# Action: ELSE (ADDITION) → decimalnum += roman['I'] → 2 + 1 = 3, i += 1 → i = 3
+# LOOP END: i = 3, len = 3 → 3 < 3 → FALSE
+# FINAL RESULT: 3 ✅
+
+# TEST CASE 2: "IV" → Expected: 4
+# ============================================================
+# number = "IV", len = 2, decimalnum = 0, i = 0
+# ITERATION 1: i = 0
+# Check: i + 1 < len(number) → 1 < 2 → TRUE
+# Check: roman[number[0]] < roman[number[1]] → roman['I'] < roman['V'] → 1 < 5 → TRUE
+# Action: IF (SUBTRACTION) → decimalnum += roman['V'] - roman['I'] → 5 - 1 = 4, i += 2 → i = 2
+# LOOP END: i = 2, len = 2 → 2 < 2 → FALSE
+# FINAL RESULT: 4 ✅
+
+# TEST CASE 3: "VI" → Expected: 6
+# ============================================================
+# number = "VI", len = 2, decimalnum = 0, i = 0
+# ITERATION 1: i = 0
+# Check: i + 1 < len(number) → 1 < 2 → TRUE
+# Check: roman[number[0]] < roman[number[1]] → roman['V'] < roman['I'] → 5 < 1 → FALSE
+# Action: ELSE (ADDITION) → decimalnum += roman['V'] → 0 + 5 = 5, i += 1 → i = 1
+# ITERATION 2: i = 1
+# Check: i + 1 < len(number) → 2 < 2 → FALSE
+# Action: ELSE (ADDITION) → decimalnum += roman['I'] → 5 + 1 = 6, i += 1 → i = 2
+# LOOP END: i = 2, len = 2 → 2 < 2 → FALSE
+# FINAL RESULT: 6 ✅
+
+# TEST CASE 4: "XIV" → Expected: 14
+# ============================================================
+# number = "XIV", len = 3, decimalnum = 0, i = 0
+# Index: 0:X, 1:I, 2:V
+# ITERATION 1: i = 0
+# Check: i + 1 < len(number) → 1 < 3 → TRUE
+# Check: roman[number[0]] < roman[number[1]] → roman['X'] < roman['I'] → 10 < 1 → FALSE
+# Action: ELSE (ADDITION) → decimalnum += roman['X'] → 0 + 10 = 10, i += 1 → i = 1
+# ITERATION 2: i = 1
+# Check: i + 1 < len(number) → 2 < 3 → TRUE
+# Check: roman[number[1]] < roman[number[2]] → roman['I'] < roman['V'] → 1 < 5 → TRUE
+# Action: IF (SUBTRACTION) → decimalnum += roman['V'] - roman['I'] → 5 - 1 = 4, decimalnum = 10 + 4 = 14, i += 2 → i = 3
+# LOOP END: i = 3, len = 3 → 3 < 3 → FALSE
+# FINAL RESULT: 14 ✅
+
+# TEST CASE 5: "MCMXCIV" → Expected: 1994
+# ============================================================
+# number = "MCMXCIV", len = 7, decimalnum = 0, i = 0
+# Index: 0:M, 1:C, 2:M, 3:X, 4:C, 5:I, 6:V
+# ITERATION 1: i = 0
+# Check: i + 1 < len(number) → 1 < 7 → TRUE
+# Check: roman[number[0]] < roman[number[1]] → roman['M'] < roman['C'] → 1000 < 100 → FALSE
+# Action: ELSE (ADDITION) → decimalnum += roman['M'] → 0 + 1000 = 1000, i += 1 → i = 1
+# ITERATION 2: i = 1
+# Check: i + 1 < len(number) → 2 < 7 → TRUE
+# Check: roman[number[1]] < roman[number[2]] → roman['C'] < roman['M'] → 100 < 1000 → TRUE
+# Action: IF (SUBTRACTION) → decimalnum += roman['M'] - roman['C'] → 1000 - 100 = 900, decimalnum = 1000 + 900 = 1900, i += 2 → i = 3
+# ITERATION 3: i = 3
+# Check: i + 1 < len(number) → 4 < 7 → TRUE
+# Check: roman[number[3]] < roman[number[4]] → roman['X'] < roman['C'] → 10 < 100 → TRUE
+# Action: IF (SUBTRACTION) → decimalnum += roman['C'] - roman['X'] → 100 - 10 = 90, decimalnum = 1900 + 90 = 1990, i += 2 → i = 5
+# ITERATION 4: i = 5
+# Check: i + 1 < len(number) → 6 < 7 → TRUE
+# Check: roman[number[5]] < roman[number[6]] → roman['I'] < roman['V'] → 1 < 5 → TRUE
+# Action: IF (SUBTRACTION) → decimalnum += roman['V'] - roman['I'] → 5 - 1 = 4, decimalnum = 1990 + 4 = 1994, i += 2 → i = 7
+# LOOP END: i = 7, len = 7 → 7 < 7 → FALSE
+# FINAL RESULT: 1994 ✅
+
+# TEST CASE 6: "LVIII" → Expected: 58
+# ============================================================
+# number = "LVIII", len = 5, decimalnum = 0, i = 0
+# Index: 0:L, 1:V, 2:I, 3:I, 4:I
+# ITERATION 1: i = 0
+# Check: i + 1 < len(number) → 1 < 5 → TRUE
+# Check: roman[number[0]] < roman[number[1]] → roman['L'] < roman['V'] → 50 < 5 → FALSE
+# Action: ELSE (ADDITION) → decimalnum += roman['L'] → 0 + 50 = 50, i += 1 → i = 1
+# ITERATION 2: i = 1
+# Check: i + 1 < len(number) → 2 < 5 → TRUE
+# Check: roman[number[1]] < roman[number[2]] → roman['V'] < roman['I'] → 5 < 1 → FALSE
+# Action: ELSE (ADDITION) → decimalnum += roman['V'] → 50 + 5 = 55, i += 1 → i = 2
+# ITERATION 3: i = 2
+# Check: i + 1 < len(number) → 3 < 5 → TRUE
+# Check: roman[number[2]] < roman[number[3]] → roman['I'] < roman['I'] → 1 < 1 → FALSE
+# Action: ELSE (ADDITION) → decimalnum += roman['I'] → 55 + 1 = 56, i += 1 → i = 3
+# ITERATION 4: i = 3
+# Check: i + 1 < len(number) → 4 < 5 → TRUE
+# Check: roman[number[3]] < roman[number[4]] → roman['I'] < roman['I'] → 1 < 1 → FALSE
+# Action: ELSE (ADDITION) → decimalnum += roman['I'] → 56 + 1 = 57, i += 1 → i = 4
+# ITERATION 5: i = 4
+# Check: i + 1 < len(number) → 5 < 5 → FALSE
+# Action: ELSE (ADDITION) → decimalnum += roman['I'] → 57 + 1 = 58, i += 1 → i = 5
+# LOOP END: i = 5, len = 5 → 5 < 5 → FALSE
+# FINAL RESULT: 58 ✅
+
+# TEST CASE 7: "CDXLIV" → Expected: 444
+# ============================================================
+# number = "CDXLIV", len = 6, decimalnum = 0, i = 0
+# Index: 0:C, 1:D, 2:X, 3:L, 4:I, 5:V
+# ITERATION 1: i = 0
+# Check: i + 1 < len(number) → 1 < 6 → TRUE
+# Check: roman[number[0]] < roman[number[1]] → roman['C'] < roman['D'] → 100 < 500 → TRUE
+# Action: IF (SUBTRACTION) → decimalnum += roman['D'] - roman['C'] → 500 - 100 = 400, i += 2 → i = 2
+# ITERATION 2: i = 2
+# Check: i + 1 < len(number) → 3 < 6 → TRUE
+# Check: roman[number[2]] < roman[number[3]] → roman['X'] < roman['L'] → 10 < 50 → TRUE
+# Action: IF (SUBTRACTION) → decimalnum += roman['L'] - roman['X'] → 50 - 10 = 40, decimalnum = 400 + 40 = 440, i += 2 → i = 4
+# ITERATION 3: i = 4
+# Check: i + 1 < len(number) → 5 < 6 → TRUE
+# Check: roman[number[4]] < roman[number[5]] → roman['I'] < roman['V'] → 1 < 5 → TRUE
+# Action: IF (SUBTRACTION) → decimalnum += roman['V'] - roman['I'] → 5 - 1 = 4, decimalnum = 440 + 4 = 444, i += 2 → i = 6
+# LOOP END: i = 6, len = 6 → 6 < 6 → FALSE
+# FINAL RESULT: 444 ✅
+
+# TEST CASE 8: "MDCX" → Expected: 1610
+# ============================================================
+# number = "MDCX", len = 4, decimalnum = 0, i = 0
+# Index: 0:M, 1:D, 2:C, 3:X
+# ITERATION 1: i = 0
+# Check: i + 1 < len(number) → 1 < 4 → TRUE
+# Check: roman[number[0]] < roman[number[1]] → roman['M'] < roman['D'] → 1000 < 500 → FALSE
+# Action: ELSE (ADDITION) → decimalnum += roman['M'] → 0 + 1000 = 1000, i += 1 → i = 1
+# ITERATION 2: i = 1
+# Check: i + 1 < len(number) → 2 < 4 → TRUE
+# Check: roman[number[1]] < roman[number[2]] → roman['D'] < roman['C'] → 500 < 100 → FALSE
+# Action: ELSE (ADDITION) → decimalnum += roman['D'] → 1000 + 500 = 1500, i += 1 → i = 2
+# ITERATION 3: i = 2
+# Check: i + 1 < len(number) → 3 < 4 → TRUE
+# Check: roman[number[2]] < roman[number[3]] → roman['C'] < roman['X'] → 100 < 10 → FALSE
+# Action: ELSE (ADDITION) → decimalnum += roman['C'] → 1500 + 100 = 1600, i += 1 → i = 3
+# ITERATION 4: i = 3
+# Check: i + 1 < len(number) → 4 < 4 → FALSE
+# Action: ELSE (ADDITION) → decimalnum += roman['X'] → 1600 + 10 = 1610, i += 1 → i = 4
+# LOOP END: i = 4, len = 4 → 4 < 4 → FALSE
+# FINAL RESULT: 1610 ✅
+
+# ============================================================
+# SUMMARY TABLE
+# ============================================================
+# | Test Case | Input    | Expected | Actual | Pattern                    |
+# |-----------|----------|----------|--------|----------------------------|
+# | 1         | III      | 3        | 3      | All ADD                    |
+# | 2         | IV       | 4        | 4      | SUBTRACT                   |
+# | 3         | VI       | 6        | 6      | ADD + ADD                  |
+# | 4         | XIV      | 14       | 14     | ADD + SUBTRACT             |
+# | 5         | MCMXCIV  | 1994     | 1994   | ADD + SUB + SUB + SUB      |
+# | 6         | LVIII    | 58       | 58     | All ADD                    |
+# | 7         | CDXLIV   | 444      | 444    | SUB + SUB + SUB            |
+# | 8         | MDCX     | 1610     | 1610   | All ADD                    |
+
+# ============================================================
+# KEY OBSERVATIONS
+# ============================================================
+# 1. ADDITION CASE (i += 1): Process 1 Roman character, move to next position
+# 2. SUBTRACTION CASE (i += 2): Process 2 Roman characters together, skip both
+# 3. Condition: if current_value < next_value → SUBTRACTION, else → ADDITION

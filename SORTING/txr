@@ -1,0 +1,131 @@
+Part 1: Deep Trace of Bubble Sort
+
+Bubble Sort works by repeatedly comparing adjacent items and swapping them if they are in the wrong order. With each full pass, the largest unsorted number "bubbles up" to its correct position at the end of the array.
+Original Array: [70, 20, 50, 30, 90, 5, 15]
+
+Pass 1 ( i = 0 )
+The inner loop compares elements from index 0 up to n - 1 - i (index 5).
+j = 0 : Compare arr[0] (70) and arr[1] (20). Since 70 > 20, they swap.
+Array becomes: [20, 70, 50, 30, 90, 5, 15]
+j = 1 : Compare arr[1] (70) and arr[2] (50). Since 70 > 50, they swap.
+Array becomes: [20, 50, 70, 30, 90, 5, 15]
+j = 2 : Compare arr[2] (70) and arr[3] (30). Since 70 > 30, they swap.
+Array becomes: [20, 50, 30, 70, 90, 5, 15]
+j = 3 : Compare arr[3] (70) and arr[4] (90). Since 70 < 90, no swap happens.
+Array stays: [20, 50, 30, 70, 90, 5, 15]
+j = 4 : Compare arr[4] (90) and arr[5] (5). Since 90 > 5, they swap.
+Array becomes: [20, 50, 30, 70, 5, 90, 15]
+j = 5 : Compare arr[5] (90) and arr[6] (15). Since 90 > 15, they swap.
+Array becomes: [20, 50, 30, 70, 5, 15, 90]
+Pass 1 Result: The largest value ( 90 ) is now locked at the end.
+
+Pass 2 ( i = 1 )
+The inner loop scans from index 0 up to index 4.
+j = 0 : Compare 20 and 50. No swap.
+j = 1 : Compare 50 and 30. 50 > 30, so they swap.
+Array becomes: [20, 30, 50, 70, 5, 15, 90]
+j = 2 : Compare 50 and 70. No swap.
+j = 3 : Compare 70 and 5. 70 > 5, so they swap.
+Array becomes: [20, 30, 50, 5, 70, 15, 90]
+j = 4 : Compare 70 and 15. 70 > 15, so they swap.
+Array becomes: [20, 30, 50, 5, 15, 70, 90]
+Pass 2 Result: The second largest value ( 70 ) is locked in place.
+
+Pass 3 ( i = 2 )
+The inner loop scans from index 0 up to index 3.
+j = 0 (20 vs 30): No swap.
+j = 1 (30 vs 50): No swap.
+j = 2 (50 vs 5): 50 > 5, swap. → [20, 30, 5, 50, 15, 70, 90]
+j = 3 (50 vs 15): 50 > 15, swap. → [20, 30, 5, 15, 50, 70, 90]
+Pass 3 Result: 50 is now locked in place.
+
+Pass 4 ( i = 3 )
+The inner loop scans from index 0 up to index 2.
+j = 0 (20 vs 30): No swap.
+j = 1 (30 vs 5): 30 > 5, swap. → [20, 5, 30, 15, 50, 70, 90]
+j = 2 (30 vs 15): 30 > 15, swap. → [20, 5, 15, 30, 50, 70, 90]
+Pass 4 Result: 30 is now locked in place.
+
+Pass 5 ( i = 4 )
+The inner loop scans from index 0 up to index 1.
+j = 0 (20 vs 5): 20 > 5, swap. → [5, 20, 15, 30, 50, 70, 90]
+j = 1 (20 vs 15): 20 > 15, swap. → [5, 15, 20, 30, 50, 70, 90]
+Pass 5 Result: 20 is now locked in place.
+
+Pass 6 ( i = 5 )
+The inner loop scans index 0 only.
+j = 0 (5 vs 15): No swap.
+Pass 6 Result: 15 is locked in place.
+
+Pass 7 ( i = 6 )
+Loop condition terminates because n-1-i becomes 0.
+Final Sorted Array: [5, 15, 20, 30, 50, 70, 90]
+
+Part 2: Deep Trace of Selection Sort (Corrected Indentation)
+
+Selection Sort works by maintaining a pointer i at the current slot we want to fill. We set a temporary pointer k = i, and then let j run all the way to the end of the array to find the true index of the minimum element. Once j finishes its search, we make exactly one swap per pass between i and k.
+Original Array: [70, 20, 50, 30, 90, 5, 15]
+
+Pass 1 ( i = 0 )
+Initialize: k = 0 (Value at arr[k] is 70)
+Scan (j from 1 to 6):
+j = 1: Is arr[1] (20) < arr[k] (70)? True. Update k = 1.
+j = 2: Is arr[2] (50) < arr[k] (20)? False. k stays 1.
+j = 3: Is arr[3] (30) < arr[k] (20)? False. k stays 1.
+j = 4: Is arr[4] (90) < arr[k] (20)? False. k stays 1.
+j = 5: Is arr[5] (5) < arr[k] (20)? True. Update k = 5.
+j = 6: Is arr[6] (15) < arr[k] (5)? False. k stays 5.
+🔄 Swap: The inner loop ends. Now swap arr[i=0] (70) with arr[k=5] (5).
+Array after Pass 1: [5, 20, 50, 30, 90, 70, 15]
+
+Pass 2 ( i = 1 )
+Initialize: k = 1 (Value at arr[k] is 20)
+Scan (j from 2 to 6):
+j = 2 (50 < 20): False.
+j = 3 (30 < 20): False.
+j = 4 (90 < 20): False.
+j = 5 (70 < 20): False.
+j = 6: Is arr[6] (15) < arr[k] (20)? True. Update k = 6.
+🔄 Swap: Swap arr[i=1] (20) with arr[k=6] (15).
+Array after Pass 2: [5, 15, 50, 30, 90, 70, 20]
+
+Pass 3 ( i = 2 )
+Initialize: k = 2 (Value at arr[k] is 50)
+Scan (j from 3 to 6):
+j = 3: Is arr[3] (30) < arr[k] (50)? True. Update k = 3.
+j = 4 (90 < 30): False.
+j = 5 (70 < 30): False.
+j = 6: Is arr[6] (20) < arr[k] (30)? True. Update k = 6.
+🔄 Swap: Swap arr[i=2] (50) with arr[k=6] (20).
+Array after Pass 3: [5, 15, 20, 30, 90, 70, 50]
+
+Pass 4 ( i = 3 )
+Initialize: k = 3 (Value at arr[k] is 30)
+Scan (j from 4 to 6):
+j = 4 (90 < 30): False.
+j = 5 (70 < 30): False.
+j = 6 (50 < 30): False.
+🔄 Swap: Swap arr[i=3] (30) with arr[k=3] (30). Self-swap occurs.
+Array after Pass 4: [5, 15, 20, 30, 90, 70, 50]
+
+Pass 5 ( i = 4 )
+Initialize: k = 4 (Value at arr[k] is 90)
+Scan (j from 5 to 6):
+j = 5: Is arr[5] (70) < arr[k] (90)? True. Update k = 5.
+j = 6: Is arr[6] (50) < arr[k] (70)? True. Update k = 6.
+🔄 Swap: Swap arr[i=4] (90) with arr[k=6] (50).
+Array after Pass 5: [5, 15, 20, 30, 50, 70, 90]
+
+Pass 6 ( i = 5 )
+Initialize: k = 5 (Value at arr[k] is 70)
+Scan (j from 6 to 6):
+j = 6 (90 < 70): False.
+🔄 Swap: Swap arr[i=5] (70) with arr[k=5] (70). Self-swap occurs.
+Array after Pass 6: [5, 15, 20, 30, 50, 70, 90]
+
+Pass 7 ( i = 6 )
+Initialize: k = 6
+Inner j loop has no elements left to scan.
+🔄 Swap: Swap arr[6] with itself.
+Final Sorted Array: [5, 15, 20, 30, 50, 70, 90]
+

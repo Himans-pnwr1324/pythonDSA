@@ -1,0 +1,37 @@
+**1. INPUT**
+number_of_NOS = int(input("Enter number of Numbers = "))
+
+**2. VARIABLE INITIALIZATION**
+count = 0
+...
+...
+...
+...
+sum = 0
+
+**3. WHILE LOOP**
+while (condition):
+
+    variable = input(...)
+    # Logic
+    # Logic
+    # Logic
+    count = count + 1
+
+**4. OUTPUT**
+print(...)
+print(...)
+
+## 👉👉👉👉👉 FLOW 👇👇👇👇👇
+Input → Variable Initialization
+          ↓
+   While Condition
+      ↓       ↑
+   Input → Logic
+      ↓
+Update Loop Variable
+      │
+      └──────────────→ While Condition
+              (Repeat until False)
+                  ↓
+               Output
